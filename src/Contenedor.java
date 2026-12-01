@@ -63,7 +63,7 @@ public class Contenedor implements Elemento {
         // Si el contenedor no tiene ciudad, el primer elemento con ciudad la determina.
         // si la ciudad del contenedor no esta definida se agrega
         // siempre y cuando la ciudad del elemento tampoco sea null
-        if (ciudadContenedor == null || ciudadNueva.equals(ciudadContenedor)) {
+        if (ciudadContenedor == null || ciudadContenedor.equals(ciudadNueva)) {
             elementos.add(elemento);
         }
     }
