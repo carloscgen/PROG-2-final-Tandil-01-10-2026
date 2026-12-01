@@ -1,5 +1,5 @@
 
-public class CriterioCiudad implements Criterio {
+public class CriterioCiudad extends Criterio {
 
     private String ciudad;
 

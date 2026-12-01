@@ -18,6 +18,10 @@ public class Compra implements Elemento {
         this.tiempoEstimadoEntrega = tiempoEstimadoEntrega;
     }
 
+    public List<String> getIdentificadores() {
+        return new ArrayList<>(this.identificadoresProductos);
+    }
+
     public void marcarEntregado() {
         this.entregado = true;
     }
@@ -51,22 +55,17 @@ public class Compra implements Elemento {
             return null;
         }
 
-        List<String> copiaIdentificadores = new ArrayList<>(identificadoresProductos);
-
         Compra copia = new Compra(
-                destinatario.copiar(),
+                getDestinatario(),
                 distancia,
-                copiaIdentificadores,
+                getIdentificadores(),
                 tiempoEstimadoEntrega);
 
-        if (entregado) {
-            copia.marcarEntregado();
-        }
+        copia.entregado = isEntregado();
 
         return copia;
     }
 
-    @Override
     public ArrayList<Compra> getComprasPendientes() {
         ArrayList<Compra> resultado = new ArrayList<>();
 

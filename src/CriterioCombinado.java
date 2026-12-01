@@ -1,5 +1,5 @@
 
-public class CriterioCombinado implements Criterio {
+public class CriterioCombinado extends Criterio {
 
     private Criterio criterio1;
     private Criterio criterio2;

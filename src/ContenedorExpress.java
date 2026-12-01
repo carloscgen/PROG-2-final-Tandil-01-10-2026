@@ -11,7 +11,6 @@ public class ContenedorExpress extends Contenedor {
         return new ContenedorExpress(super.getComparador());
     }
 
-    @Override
     public double getTiempoEstimadoEntrega() {
         double tiempoNormal = super.getTiempoEstimadoEntrega();
         double tiempoExpress = tiempoNormal - 5;

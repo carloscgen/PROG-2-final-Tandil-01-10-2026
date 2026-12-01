@@ -1,5 +1,5 @@
 
-public class CriterioComprasNoEntregadas implements Criterio {
+public class CriterioComprasNoEntregadas extends Criterio {
 
     @Override
     public boolean cumple(Compra compra) {

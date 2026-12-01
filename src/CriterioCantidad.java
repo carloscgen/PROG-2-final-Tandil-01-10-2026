@@ -1,5 +1,5 @@
 
-public class CriterioCantidad implements Criterio {
+public class CriterioCantidad extends Criterio {
 
     private int cantidad;
 

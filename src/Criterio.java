@@ -1,5 +1,5 @@
 
-public interface Criterio {
+public abstract class Criterio {
 
-    boolean cumple(Compra compra);
+    public abstract boolean cumple(Compra compra);
 }
