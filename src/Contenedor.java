@@ -85,7 +85,8 @@ public class Contenedor implements Elemento {
             return null;
         }
 
-        return Collections.min(comprasPendientes, comparador);
+        Collections.sort(comprasPendientes, comparador);
+        return comprasPendientes.get(0);
     }
 
     public boolean isEmpty() {
