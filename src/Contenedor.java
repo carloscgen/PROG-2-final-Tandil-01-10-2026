@@ -18,7 +18,6 @@ public class Contenedor implements Elemento {
         return this.comparador;
     }
 
-    @Override
     public boolean isEntregado() {
         for (Elemento elemento : elementos) {
             if (!elemento.isEntregado()) {
@@ -28,7 +27,6 @@ public class Contenedor implements Elemento {
         return true;
     }
 
-    @Override
     public String getCiudadDestino() {
         if (elementos.isEmpty()) {
             return null;
@@ -37,13 +35,16 @@ public class Contenedor implements Elemento {
         return elementos.get(0).getCiudadDestino();
     }
 
-    @Override
     public double getTiempoEstimadoEntrega() {
         double tiempoMaximo = 0;
-
+        if (elementos.isEmpty()) {
+            return tiempoMaximo;
+        }
+        tiempoMaximo = elementos.get(0).getTiempoEstimadoEntrega();
         for (Elemento elemento : elementos) {
-            if (elemento.getTiempoEstimadoEntrega() > tiempoMaximo) {
-                tiempoMaximo = elemento.getTiempoEstimadoEntrega();
+            double tiempoElemento = elemento.getTiempoEstimadoEntrega();
+            if (tiempoElemento > tiempoMaximo) {
+                tiempoMaximo = tiempoElemento;
             }
         }
 
@@ -51,20 +52,22 @@ public class Contenedor implements Elemento {
     }
 
     public void agregarElemento(Elemento elemento) {
-        if (elementos.isEmpty()) {
-            elementos.add(elemento);
+        String ciudadNueva = elemento.getCiudadDestino();
+
+        if (ciudadNueva == null) {
             return;
         }
 
-        if (!elemento.getCiudadDestino().equals(getCiudadDestino())) {
-            throw new IllegalArgumentException(
-                    "Todos los elementos deben tener la misma ciudad de destino.");
-        }
+        String ciudadContenedor = getCiudadDestino();
 
-        elementos.add(elemento);
+        // Si el contenedor no tiene ciudad, el primer elemento con ciudad la determina.
+        // si la ciudad del contenedor no esta definida se agrega
+        // siempre y cuando la ciudad del elemento tampoco sea null
+        if (ciudadContenedor == null || ciudadNueva.equals(ciudadContenedor)) {
+            elementos.add(elemento);
+        }
     }
 
-    @Override
     public List<Compra> getComprasPendientes() {
         List<Compra> resultado = new ArrayList<>();
 
@@ -93,7 +96,6 @@ public class Contenedor implements Elemento {
         return new Contenedor(this.comparador);
     }
 
-    @Override
     public Contenedor copiar(Criterio criterio) {
 
         Contenedor copia = crearCopia();

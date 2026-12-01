@@ -10,10 +10,11 @@ public class Compra implements Elemento {
     private double tiempoEstimadoEntrega;
     private double distancia;
 
-    public Compra(Destinatario destinatario, double distancia, List<String> identificadoresProductos, double tiempoEstimadoEntrega) {
-        this.destinatario = destinatario;
+    public Compra(Destinatario destinatario, double distancia, List<String> identificadoresProductos,
+            double tiempoEstimadoEntrega) {
+        this.destinatario = destinatario.copiar();
         this.distancia = distancia;
-        this.identificadoresProductos = identificadoresProductos;
+        this.identificadoresProductos = new ArrayList<>(identificadoresProductos);
         this.tiempoEstimadoEntrega = tiempoEstimadoEntrega;
     }
 
@@ -21,21 +22,18 @@ public class Compra implements Elemento {
         this.entregado = true;
     }
 
-    @Override
     public boolean isEntregado() {
         return entregado;
     }
 
-    @Override
     public double getTiempoEstimadoEntrega() {
         return tiempoEstimadoEntrega;
     }
 
     public Destinatario getDestinatario() {
-        return destinatario;
+        return destinatario.copiar();
     }
 
-    @Override
     public String getCiudadDestino() {
         return destinatario.getCiudad();
     }
@@ -48,21 +46,18 @@ public class Compra implements Elemento {
         return distancia;
     }
 
-    @Override
     public Compra copiar(Criterio criterio) {
         if (!criterio.cumple(this)) {
             return null;
         }
 
-        List<String> copiaIdentificadores
-                = new ArrayList<>(identificadoresProductos);
+        List<String> copiaIdentificadores = new ArrayList<>(identificadoresProductos);
 
         Compra copia = new Compra(
                 destinatario.copiar(),
                 distancia,
                 copiaIdentificadores,
-                tiempoEstimadoEntrega
-        );
+                tiempoEstimadoEntrega);
 
         if (entregado) {
             copia.marcarEntregado();
