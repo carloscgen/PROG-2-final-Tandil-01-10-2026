@@ -1,14 +1,11 @@
-
-import java.util.Comparator;
-
 public class ContenedorExpress extends Contenedor {
 
-    public ContenedorExpress(Comparator<Compra> estrategia) {
-        super(estrategia);
+    public ContenedorExpress() {
+        super();
     }
 
     protected ContenedorExpress crearCopia() {
-        return new ContenedorExpress(super.getComparador());
+        return new ContenedorExpress();
     }
 
     public double getTiempoEstimadoEntrega() {

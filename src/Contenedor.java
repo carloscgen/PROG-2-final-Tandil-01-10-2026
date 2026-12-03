@@ -7,15 +7,9 @@ import java.util.List;
 public class Contenedor implements Elemento {
 
     private ArrayList<Elemento> elementos;
-    private Comparator<Compra> comparador;
 
-    public Contenedor(Comparator<Compra> comparador) {
+    public Contenedor() {
         this.elementos = new ArrayList<>();
-        this.comparador = comparador;
-    }
-
-    protected Comparator<Compra> getComparador() {
-        return this.comparador;
     }
 
     public boolean isEntregado() {
@@ -53,14 +47,8 @@ public class Contenedor implements Elemento {
 
     public void agregarElemento(Elemento elemento) {
         String ciudadNueva = elemento.getCiudadDestino();
-
-        if (ciudadNueva == null) {
-            return;
-        }
-
         String ciudadContenedor = getCiudadDestino();
 
-        // Si el contenedor no tiene ciudad, el primer elemento con ciudad la determina.
         // si la ciudad del contenedor no esta definida se agrega
         // siempre y cuando la ciudad del elemento tampoco sea null
         if (ciudadContenedor == null || ciudadNueva.equals(ciudadContenedor)) {
@@ -78,14 +66,14 @@ public class Contenedor implements Elemento {
         return resultado;
     }
 
-    public Compra getSiguienteCompra() {
+    public Compra getSiguienteCompra(Comparator<Compra> estrategiaComparador) {
         List<Compra> comprasPendientes = getComprasPendientes();
 
         if (comprasPendientes.isEmpty()) {
             return null;
         }
 
-        Collections.sort(comprasPendientes, comparador);
+        Collections.sort(comprasPendientes, estrategiaComparador);
         return comprasPendientes.get(0);
     }
 
@@ -94,7 +82,7 @@ public class Contenedor implements Elemento {
     }
 
     protected Contenedor crearCopia() {
-        return new Contenedor(this.comparador);
+        return new Contenedor();
     }
 
     public Contenedor copiar(Criterio criterio) {
